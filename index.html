@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101e39">
+<title>Thalib Optical Center | Management System</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101e39;--navy2:#172b4e;--gold:#d8b66c;--gold2:#f2d99b;--ink:#1b2740;--muted:#748096;--paper:#f5f2eb;--white:#fff;--line:#e8e4db;--green:#17845e;--red:#c34d4d;--shadow:0 18px 50px #101e3914}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(circle at 15% 20%,#29446b 0,transparent 30%),radial-gradient(circle at 85% 80%,#5b4828 0,transparent 28%),linear-gradient(135deg,#0b1730,#172c50 55%,#0c1931);padding:24px}
+.login:before,.login:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #d8b66c30;border-radius:50%;animation:orbit 24s linear infinite}.login:after{width:700px;height:700px;animation-direction:reverse;border-style:dashed}
+@keyframes orbit{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.login-card{position:relative;z-index:2;width:min(500px,100%);padding:24px;border:1px solid #d8b66c55;border-radius:26px;background:#101e39eF;box-shadow:0 30px 90px #0007;text-align:center;color:white;animation:fade .8s ease both}
+.login-logo{display:block;width:100%;height:auto;max-height:none;aspect-ratio:915/700;object-fit:contain;object-position:center;margin:0 auto 18px;border:1px solid #d8b66c55;border-radius:13px;box-shadow:0 12px 30px #0004;animation:none;background:#101e39}\n.brand img{width:132px;height:82px;object-fit:contain;object-position:center;border:1px solid #d8b66c55;border-radius:8px;box-shadow:none;background:#101e39}\n.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;background:#ffffff12;border:1px solid #ffffff20;border-radius:12px;margin:18px 0}.auth-tab{border:0;border-radius:8px;padding:10px;background:transparent;color:#c7d0df;font-weight:700}.auth-tab.active{background:linear-gradient(135deg,#e4c77f,#bd9650);color:#1b2740}.auth-form{animation:fade .25s ease}
+.login h1,.brand-name{font-family:"Playfair Display",serif}.login h1{font-size:26px;margin:17px 0 5px;color:var(--gold2)}.login p{color:#c4cddd;margin:0 0 25px;font-size:13px}
+.login .field{text-align:left}.login label{color:#e5d5ad}.login input{background:#fff;color:#17233d}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field label{font-size:12px;font-weight:700;color:#58647a}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline:none;transition:.2s}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b66c22}.field textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:700;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.primary{background:linear-gradient(135deg,#e4c77f,#bd9650);color:#1b2740;box-shadow:0 8px 18px #b18a4b30}.dark{background:var(--navy);color:white}.light{background:#f0ede6;color:var(--ink)}.danger{background:#fff0ef;color:var(--red)}.success{background:#e8f6ef;color:var(--green)}.full{width:100%}.small{padding:7px 10px;font-size:12px;border-radius:8px}
+.login-hint{font-size:11px!important;color:#aebbd0!important;margin-top:15px!important}
+.app{min-height:100vh}.topbar{height:76px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,52px);position:sticky;top:0;z-index:10;box-shadow:0 8px 24px #101e3925}
+.brand{display:flex;align-items:center;gap:13px}.brand img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}.brand-name{font-size:19px;color:var(--gold2);font-weight:700}.brand-sub{font-size:10px;color:#b9c4d4;letter-spacing:1.8px;margin-top:2px}.top-actions{display:flex;align-items:center;gap:10px}.user-pill{font-size:12px;color:#d6deeb;padding:8px 12px;border:1px solid #ffffff25;border-radius:30px}
+.shell{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 76px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;gap:7px}.nav-label{font-size:10px;letter-spacing:1.5px;color:#9aa2af;font-weight:700;padding:7px 12px 10px}.nav-btn{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 13px;border:0;background:transparent;color:#667187;border-radius:11px;font-weight:600;font-size:13px}.nav-btn:hover,.nav-btn.active{background:#f4efe3;color:#6c5121}.nav-btn.active{box-shadow:inset 3px 0 var(--gold)}.nav-icon{width:20px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto;padding:15px 12px;border-radius:14px;background:#f7f4ed;font-size:11px;color:#7a8393;line-height:1.6}
+main{padding:30px clamp(16px,3vw,42px);min-width:0}.page{display:none;animation:fade .35s ease}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:2px;color:#a17b37;font-weight:700;text-transform:uppercase}.page h2{font-family:"Playfair Display",serif;font-size:30px;margin:5px 0 0;color:var(--navy)}.subtext{font-size:13px;color:var(--muted);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:75px;height:75px;border-radius:50%;right:-22px;top:-25px;background:#d8b66c18}.stat-label{font-size:11px;color:var(--muted);font-weight:600}.stat-value{font-family:"Playfair Display",serif;font-size:27px;color:var(--navy);margin-top:8px}.stat-note{font-size:10px;color:#98a0ad;margin-top:4px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:var(--shadow);margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.panel h3{font-size:16px;margin:0;color:var(--navy)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.span2{grid-column:span 2}.span3{grid-column:span 3}.section-kicker{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9b783d;font-weight:700;margin:9px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th{text-align:left;color:#7c8798;font-size:10px;letter-spacing:.7px;text-transform:uppercase;background:#faf9f6;padding:12px}td{padding:13px 12px;border-bottom:1px solid #f0eee9;color:#465168}tr:last-child td{border-bottom:0}.empty{text-align:center;color:#929baa;padding:28px!important}.search{max-width:260px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;outline:none}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#f2efe8;color:#82652d}.contact-card{background:linear-gradient(135deg,#101e39,#1d355b);color:#fff;border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.contact-card h3{font-family:"Playfair Display";color:var(--gold2);margin:0 0 6px}.contact-card p{margin:4px 0;color:#d1d9e5;font-size:12px}.wa-links{display:flex;gap:8px;flex-wrap:wrap}.wa{background:#1e9e69;color:white;text-decoration:none;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700}
+.toast{position:fixed;right:20px;bottom:20px;background:#132644;color:white;padding:13px 18px;border-radius:12px;box-shadow:0 12px 35px #0003;z-index:50;font-size:13px;animation:fade .25s}.muted{color:var(--muted)}.right{text-align:right}.gold-line{height:3px;width:48px;background:var(--gold);border-radius:3px;margin:10px 0 17px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:sticky;top:76px;z-index:8;flex-direction:row;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.nav-label,.sidebar-bottom{display:none}.nav-btn{white-space:nowrap;padding:10px}.nav-btn.active{box-shadow:inset 0 -3px var(--gold)}main{padding-top:20px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.login-card{padding:17px}.login-logo{margin-bottom:13px}.brand img{width:108px;height:67px}.brand-name{font-size:15px}.brand-sub{font-size:8px}.brand img{width:40px;height:40px}.user-pill{display:none}.page-head{align-items:flex-start;flex-direction:column}.page h2{font-size:25px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:22px}.panel{padding:15px}.form-grid,.form-grid.three{grid-template-columns:1fr}.span2,.span3{grid-column:span 1}.contact-card{align-items:flex-start;flex-direction:column}.topbar{height:68px}.shell{min-height:calc(100vh - 68px)}.sidebar{top:68px}}
+@media print{body{background:#fff}.topbar,.sidebar,.no-print,.page-head .btn,.toolbar,.toast{display:none!important}.shell{display:block}main{padding:0}.page{display:none!important}.page.printing{display:block!important}.panel,.stat{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.table-wrap{overflow:visible}table{white-space:normal}th,td{font-size:9px;padding:7px}.page h2{font-size:22px}.print-header{display:block!important}}
+.print-header{display:none}
+</style></head>
+<body>
+<section class="login" id="loginScreen">
+ <div class="login-card">
+  <img class="login-logo" src="assets/logo.webp" alt="Exact Thalib Optical Center logo">
+  <h1>WELCOME TO THALIB OPTICAL</h1><p>PRECISION EYE CARE • MANAGEMENT PORTAL</p>
+  <div class="auth-tabs" role="tablist" aria-label="Account access">
+   <button class="auth-tab active" id="showLogin" type="button">Log in</button>
+   <button class="auth-tab" id="showSignup" type="button">Sign up</button>
+  </div>
+  <form id="loginForm" class="auth-form">
+   <div class="field"><label for="loginUser">Username</label><input id="loginUser" value="admin" autocomplete="username" required></div>
+   <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password" required></div>
+   <button class="btn primary full" type="submit">Log in to dashboard&nbsp; →</button>
+   <p class="login-hint">Demo access: admin / 1234</p>
+  </form>
+  <form id="signupForm" class="auth-form hidden">
+   <div class="field"><label for="signupUser">Create username</label><input id="signupUser" minlength="3" autocomplete="username" placeholder="Choose a username" required></div>
+   <div class="field"><label for="signupPass">Create password</label><input id="signupPass" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required></div>
+   <div class="field"><label for="signupConfirm">Confirm password</label><input id="signupConfirm" type="password" minlength="6" autocomplete="new-password" placeholder="Enter password again" required></div>
+   <button class="btn primary full" type="submit">Create account&nbsp; →</button>
+   <p class="login-hint">Demo accounts are stored only in this browser.</p>
+  </form>
+ </div>
+</section>
+<div class="app hidden" id="app">
+ <header class="topbar">
+  <div class="brand"><img src="assets/logo.webp" alt="Thalib Optical Center"></div>
+  <div class="top-actions"><span class="user-pill">● Admin workspace</span><button class="btn small" style="background:#ffffff18;color:white;border:1px solid #ffffff30" id="logoutBtn">Log out</button></div>
+ </header>
+ <div class="shell">
+  <aside class="sidebar">
+   <div class="nav-label">WORKSPACE</div>
+   <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+   <button class="nav-btn" data-page="patients"><span class="nav-icon">♙</span>Patients & prescriptions</button>
+   <button class="nav-btn" data-page="transactions"><span class="nav-icon">▤</span>Sales & stock</button>
+   <button class="nav-btn" data-page="owner"><span class="nav-icon">✧</span>Center profile</button>
+   <button class="nav-btn" data-page="backup"><span class="nav-icon">⇩</span>Reports & backup</button>
+   <div class="sidebar-bottom">THALIB OPTICAL CENTER<br>Making Eyeglasses<br><span id="todaySide"></span></div>
+  </aside>
+  <main>
+   <section class="page active" id="page-dashboard">
+    <div class="page-head"><div><div class="eyebrow">Overview / Today</div><h2>Good day, Thalib.</h2><div class="subtext">Your optical center at a glance.</div></div><button class="btn primary" onclick="go('patients')">＋ New patient</button></div>
+    <div class="stats">
+     <div class="stat"><div class="stat-label">TOTAL PATIENTS</div><div class="stat-value" id="statPatients">0</div><div class="stat-note">Saved patient records</div></div>
+     <div class="stat"><div class="stat-label">TODAY'S FEES</div><div class="stat-value" id="statFees">$0.00</div><div class="stat-note">Registration fees</div></div>
+     <div class="stat"><div class="stat-label">SALES TODAY</div><div class="stat-value" id="statSales">$0.00</div><div class="stat-note">Glasses sold</div></div>
+     <div class="stat"><div class="stat-label">NET TODAY</div><div class="stat-value" id="statNet">$0.00</div><div class="stat-note">Fees + sales − purchases</div></div>
+    </div>
+    <div class="contact-card"><div><h3>Thalib Optical Center</h3><p>Making Eyeglasses • Professional optical services</p><p>Call or WhatsApp our center</p></div><div class="wa-links"><a class="wa" href="https://wa.me/252616675255" target="_blank">WhatsApp 1</a><a class="wa" href="https://wa.me/252621084909" target="_blank">WhatsApp 2</a></div></div>
+    <div class="panel" style="margin-top:18px"><div class="panel-head"><h3>Recent patient registrations</h3><button class="btn light small" onclick="go('patients')">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Date</th><th>Vision</th><th>Prescription</th><th>Fee</th></tr></thead><tbody id="recentPatients"></tbody></table></div></div>
+   </section>
+   <section class="page" id="page-patients">
+    <div class="page-head"><div><div class="eyebrow">Clinical records</div><h2>Patients & prescriptions</h2><div class="subtext">Register patients and keep their spectacle prescription history.</div></div><button class="btn light" onclick="printPage('patients')">▧ Print / Save PDF</button></div>
+    <div class="panel">
+     <div class="panel-head"><h3 id="patientFormTitle">New patient registration</h3><span class="tag">PATIENT INTAKE</span></div>
+     <form id="patientForm">
+      <input type="hidden" id="patientId">
+      <div class="form-grid">
+       <div class="field"><label>Patient full name *</label><input id="pName" required placeholder="Full name"></div>
+       <div class="field"><label>Phone number *</label><input id="pPhone" required placeholder="+252..."></div>
+       <div class="field"><label>Registration date *</label><input id="pDate" type="date" required></div>
+       <div class="field"><label>Vision type *</label><select id="pVision"><option>Distance</option><option>Near</option><option>Both</option></select></div>
+      </div>
+      <div class="section-kicker">Right eye (OD)</div>
+      <div class="form-grid three">
+       <div class="field"><label>Sphere / power</label><select id="odSphere" class="power-select"></select></div>
+       <div class="field"><label>Cylinder</label><select id="odCyl" class="power-select"></select></div>
+       <div class="field"><label>Axis (0–180°)</label><input id="odAxis" type="number" min="0" max="180" placeholder="e.g. 90"></div>
+      </div>
+      <div class="section-kicker">Left eye (OS)</div>
+      <div class="form-grid three">
+       <div class="field"><label>Sphere / power</label><select id="osSphere" class="power-select"></select></div>
+       <div class="field"><label>Cylinder</label><select id="osCyl" class="power-select"></select></div>
+       <div class="field"><label>Axis (0–180°)</label><input id="osAxis" type="number" min="0" max="180" placeholder="e.g. 90"></div>
+      </div>
+      <div class="form-grid three">
+       <div class="field"><label>Add power</label><select id="pAdd" class="power-select"></select></div>
+       <div class="field"><label>PD (mm)</label><input id="pPd" type="number" min="0" max="90" step=".5" placeholder="Pupillary distance"></div>
+       <div class="field"><label>Lens / glasses price ($) *</label><input id="pPrice" type="number" min="0" step=".01" required placeholder="0.00"></div>
+      </div>
+      <div class="form-grid"><div class="field span2"><label>Notes</label><textarea id="pNotes" placeholder="Frame choice, lens type, follow-up notes..."></textarea></div></div>
+      <div class="toolbar"><button class="btn primary" type="submit">▣ Save patient record</button><button class="btn light" type="button" id="resetPatient">Clear form</button></div>
+     </form>
+    </div>
+    <div class="panel"><div class="panel-head"><h3>Saved patient records</h3><div class="toolbar"><input class="search" id="patientSearch" placeholder="Search name or phone..."><button class="btn light small" onclick="printPage('patients')">PDF</button></div></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Phone</th><th>Date</th><th>Vision</th><th>OD (S/C/A)</th><th>OS (S/C/A)</th><th>Fee</th><th>Actions</th></tr></thead><tbody id="patientRows"></tbody></table></div></div>
+   </section>
+   <section class="page" id="page-transactions">
+    <div class="page-head"><div><div class="eyebrow">Center management</div><h2>Sales & stock</h2><div class="subtext">Track glasses sold, stock purchases and operating expenses.</div></div><button class="btn light" onclick="printPage('transactions')">▧ Print / Save PDF</button></div>
+    <div class="panel"><div class="panel-head"><h3>Record a transaction</h3><span class="tag">DAILY LEDGER</span></div>
+     <form id="transactionForm"><div class="form-grid three">
+      <div class="field"><label>Transaction type *</label><select id="tType"><option value="sale">Glasses sold / Sale</option><option value="purchase">Stock bought / Purchase</option><option value="expense">Other expense</option></select></div>
+      <div class="field"><label>Item / description *</label><input id="tItem" required placeholder="Frame, lenses, etc."></div>
+      <div class="field"><label>Quantity *</label><input id="tQty" type="number" min="1" value="1" required></div>
+      <div class="field"><label>Total amount ($) *</label><input id="tAmount" type="number" min="0" step=".01" required placeholder="0.00"></div>
+      <div class="field"><label>Date *</label><input id="tDate" type="date" required></div>
+      <div class="field"><label>Reference / notes</label><input id="tNote" placeholder="Optional"></div>
+     </div><button class="btn primary" type="submit">＋ Save transaction</button></form>
+    </div>
+    <div class="panel"><div class="panel-head"><h3>Transaction history</h3><input class="search" id="transactionSearch" placeholder="Search transactions..."></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Qty</th><th>Amount</th><th>Action</th></tr></thead><tbody id="transactionRows"></tbody></table></div></div>
+   </section>
+   <section class="page" id="page-owner">
+    <div class="page-head"><div><div class="eyebrow">Identity & contact</div><h2>Center profile</h2><div class="subtext">Update the public-facing optical center details.</div></div></div>
+    <div class="panel"><form id="ownerForm"><div class="form-grid">
+     <div class="field"><label>Center / owner name</label><input id="ownerName" value="Thalib Mohamed Thalib"></div>
+     <div class="field"><label>Business name</label><input id="businessName" value="Thalib Optical Center"></div>
+     <div class="field"><label>WhatsApp / phone number 1</label><input id="ownerPhone1" value="+252 616 675 255"></div>
+     <div class="field"><label>WhatsApp / phone number 2</label><input id="ownerPhone2" value="+252 621 084 909"></div>
+     <div class="field span2"><label>About the center</label><textarea id="ownerBio">Founder & Chief Optician at Thalib Optical Center. Dedicated to providing accurate vision testing and quality prescription eyewear.</textarea></div>
+    </div><button class="btn primary" type="submit">Save profile</button></form></div>
+    <div class="contact-card"><div><h3 id="profileBusiness">Thalib Optical Center</h3><p id="profileOwner">Thalib Mohamed Thalib</p><p id="profileBio">Professional optical services and quality prescription eyewear.</p></div><div class="wa-links" id="profileWhatsapps"></div></div>
+   </section>
+   <section class="page" id="page-backup">
+    <div class="page-head"><div><div class="eyebrow">Your records</div><h2>Reports & backup</h2><div class="subtext">Print clean reports or export a backup of this browser's records.</div></div></div>
+    <div class="panel"><h3>Export & print</h3><div class="gold-line"></div><p class="subtext">Create a backup file or print a report and choose “Save as PDF” in your browser's print window.</p><div class="toolbar"><button class="btn primary" id="exportBackup">⇩ Download full backup (JSON)</button><button class="btn light" id="exportPatients">Download patient list (CSV)</button><button class="btn light" onclick="printPage('backup')">Print / Save PDF</button></div></div>
+    <div class="panel"><h3>Restore backup</h3><div class="gold-line"></div><p class="subtext">Restore a JSON backup previously exported from this app. This replaces the records currently stored in this browser.</p><div class="toolbar"><input type="file" id="restoreFile" accept="application/json"><button class="btn dark" id="restoreBackup">Restore selected backup</button></div></div>
+    <div class="panel"><h3>Important data note</h3><p class="subtext">This starter version saves records in this browser on this device. It does not sync between phones or computers, and browser data can be lost if site data is cleared. The login is a simple front-end demo gate, not secure account authentication. Do not put real patient information on a public GitHub Pages deployment. For real clinic use, add a secure server, user accounts, encrypted backups and appropriate privacy controls.</p></div>
+   </section>
+  </main>
+ </div>
+</div>
+<div id="toastHost"></div>
+<script>
+const KEY='thalib_optical_v2';
+const defaultData={patients:[],transactions:[],owner:{name:'Thalib Mohamed Thalib',business:'Thalib Optical Center',phone1:'+252 616 675 255',phone2:'+252 621 084 909',bio:'Founder & Chief Optician at Thalib Optical Center. Dedicated to providing accurate vision testing and quality prescription eyewear.'}};
+let data=loadData();
+function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(defaultData)}catch(e){return structuredClone(defaultData)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function money(n){return '$'+Number(n||0).toFixed(2)}
+function today(){return new Date().toISOString().slice(0,10)}
+function toast(s){const el=document.createElement('div');el.className='toast';el.textContent=s;document.getElementById('toastHost').append(el);setTimeout(()=>el.remove(),2600)}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function powerOptions(){let a=['0.00'];for(let i=1;i<=40;i++){let v=(i*.25).toFixed(2);a.push('-'+v,'+'+v)}return a}
+document.querySelectorAll('.power-select').forEach(sel=>{sel.innerHTML='<option value="0.00">0.00</option>'+powerOptions().filter(x=>x!=='0.00').map(x=>`<option value="${x}">${x}</option>`).join('')})
+document.getElementById('pDate').value=today();document.getElementById('tDate').value=today();document.getElementById('todaySide').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+const ACCOUNTS_KEY='thalib_optical_accounts_v1';
+function getAccounts(){try{return JSON.parse(localStorage.getItem(ACCOUNTS_KEY))||[]}catch(e){return []}}
+function setAuthMode(mode){
+ const login=mode==='login';
+ document.getElementById('loginForm').classList.toggle('hidden',!login);
+ document.getElementById('signupForm').classList.toggle('hidden',login);
+ document.getElementById('showLogin').classList.toggle('active',login);
+ document.getElementById('showSignup').classList.toggle('active',!login);
+}
+document.getElementById('showLogin').onclick=()=>setAuthMode('login');
+document.getElementById('showSignup').onclick=()=>setAuthMode('signup');
+document.getElementById('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const username=document.getElementById('loginUser').value.trim();
+ const password=document.getElementById('loginPass').value;
+ const valid=(username==='admin'&&password==='1234')||getAccounts().some(a=>a.username.toLowerCase()===username.toLowerCase()&&a.password===password);
+ if(valid){sessionStorage.setItem('thalibLogged','1');sessionStorage.setItem('thalibUser',username);showApp()}
+ else toast('Username or password is incorrect.');
+});
+document.getElementById('signupForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const username=document.getElementById('signupUser').value.trim();
+ const password=document.getElementById('signupPass').value;
+ const confirmPassword=document.getElementById('signupConfirm').value;
+ if(password!==confirmPassword){toast('Passwords do not match.');return}
+ const accounts=getAccounts();
+ if(username.toLowerCase()==='admin'||accounts.some(a=>a.username.toLowerCase()===username.toLowerCase())){toast('That username is already registered.');return}
+ accounts.push({username,password});
+ localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));
+ document.getElementById('loginUser').value=username;
+ document.getElementById('loginPass').value='';
+ document.getElementById('signupForm').reset();
+ setAuthMode('login');
+ toast('Account created. Please log in.');
+});
+function showApp(){document.getElementById('loginScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');render()}
+if(sessionStorage.getItem('thalibLogged')==='1')showApp();
+document.getElementById('logoutBtn').onclick=()=>{sessionStorage.removeItem('thalibLogged');document.getElementById('app').classList.add('hidden');document.getElementById('loginScreen').classList.remove('hidden');document.getElementById('loginPass').value='';sessionStorage.removeItem('thalibUser')};
+function go(page){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function render(){
+ const d=today(),fees=data.patients.filter(p=>p.date===d).reduce((s,p)=>s+Number(p.price),0);
+ const sales=data.transactions.filter(t=>t.date===d&&t.type==='sale').reduce((s,t)=>s+Number(t.amount),0);
+ const buys=data.transactions.filter(t=>t.date===d&&t.type!=='sale').reduce((s,t)=>s+Number(t.amount),0);
+ document.getElementById('statPatients').textContent=data.patients.length;document.getElementById('statFees').textContent=money(fees);document.getElementById('statSales').textContent=money(sales);document.getElementById('statNet').textContent=money(fees+sales-buys);
+ const recent=[...data.patients].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+ document.getElementById('recentPatients').innerHTML=recent.length?recent.map(p=>`<tr><td><b>${safe(p.name)}</b></td><td>${safe(p.date)}</td><td>${safe(p.vision)}</td><td>${safe(p.odS)} / ${safe(p.osS)}</td><td>${money(p.price)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No patient records yet.</td></tr>';
+ renderPatients();renderTransactions();renderOwner();
+}
+function rx(s,c,a){return `${s||'0.00'} / ${c||'0.00'} / ${a||'—'}`}
+function renderPatients(){
+ const q=(document.getElementById('patientSearch').value||'').toLowerCase();
+ const list=[...data.patients].filter(p=>(p.name+' '+p.phone).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('patientRows').innerHTML=list.length?list.map(p=>`<tr><td><b>${safe(p.name)}</b></td><td>${safe(p.phone)}</td><td>${safe(p.date)}</td><td>${safe(p.vision)}</td><td>${safe(rx(p.odS,p.odC,p.odA))}</td><td>${safe(rx(p.osS,p.osC,p.osA))}</td><td>${money(p.price)}</td><td><div class="toolbar"><button class="btn light small" onclick="editPatient('${p.id}')">Edit</button><button class="btn success small" onclick="patientPdf('${p.id}')">PDF</button><button class="btn danger small" onclick="deletePatient('${p.id}')">Delete</button></div></td></tr>`).join(''):'<tr><td colspan="8" class="empty">No matching patient records.</td></tr>';
+}
+document.getElementById('patientSearch').addEventListener('input',renderPatients);
+document.getElementById('patientForm').addEventListener('submit',e=>{
+ e.preventDefault();const id=document.getElementById('patientId').value||String(Date.now());
+ const p={id,name:v('pName'),phone:v('pPhone'),date:v('pDate'),vision:v('pVision'),odS:v('odSphere'),odC:v('odCyl'),odA:v('odAxis'),osS:v('osSphere'),osC:v('osCyl'),osA:v('osAxis'),add:v('pAdd'),pd:v('pPd'),price:Number(v('pPrice')),notes:v('pNotes')};
+ const i=data.patients.findIndex(x=>x.id===id);if(i>=0)data.patients[i]=p;else data.patients.push(p);save();resetPatient();toast('Patient record saved.');
+});
+function v(id){return document.getElementById(id).value}
+function resetPatient(){document.getElementById('patientForm').reset();document.getElementById('patientId').value='';document.getElementById('pDate').value=today();document.getElementById('patientFormTitle').textContent='New patient registration'}
+document.getElementById('resetPatient').onclick=resetPatient;
+function editPatient(id){const p=data.patients.find(x=>x.id===id);if(!p)return;document.getElementById('patientId').value=p.id;for(const [k,id2] of Object.entries({name:'pName',phone:'pPhone',date:'pDate',vision:'pVision',odS:'odSphere',odC:'odCyl',odA:'odAxis',osS:'osSphere',osC:'osCyl',osA:'osAxis',add:'pAdd',pd:'pPd',price:'pPrice',notes:'pNotes'}))document.getElementById(id2).value=p[k]??'';document.getElementById('patientFormTitle').textContent='Edit patient record';go('patients');window.scrollTo({top:150,behavior:'smooth'})}
+function deletePatient(id){if(confirm('Delete this patient record?')){data.patients=data.patients.filter(p=>p.id!==id);save();toast('Patient record deleted.')}} 
+function patientPdf(id){const p=data.patients.find(x=>x.id===id);if(!p)return;const w=window.open('','_blank');w.document.write(`<html><head><title>Prescription - ${safe(p.name)}</title><style>body{font:14px Arial;padding:40px;color:#18233b}h1{color:#182c50}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{border:1px solid #ddd;padding:12px;text-align:left}.gold{color:#9b783d}</style></head><body><h1>THALIB OPTICAL CENTER</h1><p class="gold">MAKING EYEGLASSES</p><hr><h2>Patient prescription record</h2><p><b>Patient:</b> ${safe(p.name)} &nbsp; <b>Phone:</b> ${safe(p.phone)}</p><p><b>Date:</b> ${safe(p.date)} &nbsp; <b>Vision:</b> ${safe(p.vision)}</p><table><tr><th>Eye</th><th>Sphere</th><th>Cylinder</th><th>Axis</th></tr><tr><td>Right (OD)</td><td>${safe(p.odS)}</td><td>${safe(p.odC)}</td><td>${safe(p.odA||'—')}</td></tr><tr><td>Left (OS)</td><td>${safe(p.osS)}</td><td>${safe(p.osC)}</td><td>${safe(p.osA||'—')}</td></tr></table><p><b>Add:</b> ${safe(p.add)} &nbsp; <b>PD:</b> ${safe(p.pd||'—')} mm</p><p><b>Price:</b> ${money(p.price)}</p><p><b>Notes:</b> ${safe(p.notes||'—')}</p><hr><p>WhatsApp: +252 616 675 255 | +252 621 084 909</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+document.getElementById('transactionForm').addEventListener('submit',e=>{e.preventDefault();data.transactions.push({id:String(Date.now()),type:v('tType'),item:v('tItem'),qty:Number(v('tQty')),amount:Number(v('tAmount')),date:v('tDate'),note:v('tNote')});save();e.target.reset();document.getElementById('tDate').value=today();document.getElementById('tQty').value=1;toast('Transaction saved.')});
+document.getElementById('transactionSearch').addEventListener('input',renderTransactions);
+function renderTransactions(){const q=(v('transactionSearch')||'').toLowerCase();const list=[...data.transactions].filter(t=>(t.item+' '+t.type).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('transactionRows').innerHTML=list.length?list.map(t=>`<tr><td>${safe(t.date)}</td><td><span class="tag">${safe(t.type)}</span></td><td>${safe(t.item)}</td><td>${t.qty}</td><td>${money(t.amount)}</td><td><button class="btn danger small" onclick="deleteTransaction('${t.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No transactions saved.</td></tr>'}
+function deleteTransaction(id){if(confirm('Delete this transaction?')){data.transactions=data.transactions.filter(t=>t.id!==id);save()}}
+document.getElementById('ownerForm').addEventListener('submit',e=>{e.preventDefault();data.owner={name:v('ownerName'),business:v('businessName'),phone1:v('ownerPhone1'),phone2:v('ownerPhone2'),bio:v('ownerBio')};save();toast('Center profile saved.')});
+function renderOwner(){const o=data.owner;for(const [k,id] of Object.entries({name:'ownerName',business:'businessName',phone1:'ownerPhone1',phone2:'ownerPhone2',bio:'ownerBio'}))document.getElementById(id).value=o[k]||'';document.getElementById('profileBusiness').textContent=o.business;document.getElementById('profileOwner').textContent=o.name;document.getElementById('profileBio').textContent=o.bio;document.getElementById('profileWhatsapps').innerHTML=[o.phone1,o.phone2].map((n,i)=>`<a class="wa" href="https://wa.me/${n.replace(/\D/g,'')}" target="_blank">WhatsApp ${i+1}</a>`).join('')}
+function printPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('printing'));document.getElementById('page-'+page).classList.add('printing');window.print();setTimeout(()=>document.getElementById('page-'+page).classList.remove('printing'),1000)}
+document.getElementById('exportBackup').onclick=()=>download('thalib-optical-backup-'+today()+'.json',JSON.stringify(data,null,2),'application/json');
+document.getElementById('exportPatients').onclick=()=>{const rows=[['Name','Phone','Date','Vision','OD Sphere','OD Cylinder','OD Axis','OS Sphere','OS Cylinder','OS Axis','Add','PD','Price','Notes'],...data.patients.map(p=>[p.name,p.phone,p.date,p.vision,p.odS,p.odC,p.odA,p.osS,p.osC,p.osA,p.add,p.pd,p.price,p.notes])];download('thalib-patients-'+today()+'.csv',rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+function download(name,content,type){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+document.getElementById('restoreBackup').onclick=()=>{const f=document.getElementById('restoreFile').files[0];if(!f)return toast('Choose a JSON backup first.');const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.patients)||!Array.isArray(x.transactions)||!x.owner)throw 0;if(confirm('Replace all current records with this backup?')){data=x;save();toast('Backup restored.')}}catch(e){toast('That backup file is not valid.')}};r.readAsText(f)};
+render();
+</script>
+</body></html>
